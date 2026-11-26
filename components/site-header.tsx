@@ -1,14 +1,29 @@
-function Wordmark({ word, slant }: { word: string; slant: number }) {
+export function Enso() {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/enso-ink.png"
+      alt=""
+      className="mx-[0.02em] inline-block h-[0.7em] w-[0.7em] align-baseline"
+    />
+  )
+}
+
+function Wordmark({ word, slant, enso }: { word: string; slant?: number; enso?: number }) {
   return (
     <span aria-hidden="true">
-      {word.split('').map((letter, i) => (
-        <span
-          key={i}
-          className={i === slant ? 'inline-block origin-bottom -skew-x-[18deg]' : undefined}
-        >
-          {letter}
-        </span>
-      ))}
+      {word.split('').map((letter, i) =>
+        i === enso ? (
+          <Enso key={i} />
+        ) : (
+          <span
+            key={i}
+            className={i === slant ? 'inline-block origin-bottom -skew-x-[18deg]' : undefined}
+          >
+            {letter}
+          </span>
+        ),
+      )}
     </span>
   )
 }
@@ -22,7 +37,7 @@ export function SiteHeader() {
         {/* Mobile: compact stacked wordmark */}
         <div className="flex flex-col gap-2 md:hidden">
           <div className="flex items-end gap-6 font-display text-[16vw] leading-[0.8]">
-            <Wordmark word="BODHI" slant={2} />
+            <Wordmark word="BODHI" enso={1} />
             <Wordmark word="LAB" slant={1} />
           </div>
           <div className={`flex gap-6 ${taglineClass}`} aria-hidden="true">
@@ -35,7 +50,7 @@ export function SiteHeader() {
         {/* Desktop: mirrors the spread-out editorial wordmark */}
         <div className="relative hidden h-[6.6vw] md:block" aria-hidden="true">
           <span className="absolute left-0 top-0 font-display text-[7.4vw] leading-[0.82]">
-            <Wordmark word="BODHI" slant={2} />
+            <Wordmark word="BODHI" enso={1} />
           </span>
           <span className="absolute left-[34.1vw] top-0 font-display text-[7.4vw] leading-[0.82]">
             <Wordmark word="LAB" slant={1} />
