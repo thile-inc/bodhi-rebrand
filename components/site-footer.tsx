@@ -73,7 +73,7 @@ export function SiteFooter() {
             <span>I</span>
           </span>
           <span className="block">
-            L<span className="inline-block origin-bottom -skew-x-[18deg]">A</span>B
+            LAB
           </span>
         </p>
       </div>

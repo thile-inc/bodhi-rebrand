@@ -11,7 +11,7 @@ export function About() {
           <p className="text-balance text-2xl uppercase leading-snug tracking-tight md:text-3xl">
             We are here and now — a lab where the oldest science of mind meets the newest kind of mind.
           </p>
-          <div className="flex flex-col gap-4 text-sm leading-relaxed lg:w-[26vw]">
+          <div className="flex flex-col gap-5 font-mono text-sm font-light leading-relaxed lg:w-[30vw]">
             <p>
               Bodhi Lab gathers practitioners, researchers, and builders who believe that how we design intelligent
               systems is, at heart, a question of attention, intention, and care.
