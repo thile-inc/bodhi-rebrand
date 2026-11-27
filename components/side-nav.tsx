@@ -1,10 +1,12 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { navItems } from '@/lib/site'
 import { SearchOverlay } from '@/components/search-overlay'
 
 export function SideNav() {
+  const pathname = usePathname()
   const [active, setActive] = useState<string>('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -24,16 +26,19 @@ export function SideNav() {
     return () => observer.disconnect()
   }, [])
 
+  const isHome = pathname === '/'
+  const current = isHome ? active : pathname === '/community' ? 'community' : ''
+
   const links = (
     <ul className="flex flex-col gap-0.5 text-sm leading-snug">
       {navItems.map((item) => (
         <li key={item.id}>
           <a
-            href={`#${item.id}`}
+            href={item.id === 'community' ? '/community' : isHome ? `#${item.id}` : `/#${item.id}`}
             onClick={() => setMenuOpen(false)}
-            aria-current={active === item.id ? 'location' : undefined}
+            aria-current={current === item.id ? (isHome ? 'location' : 'page') : undefined}
             className={
-              active === item.id
+              current === item.id
                 ? 'underline decoration-1 underline-offset-[3px]'
                 : 'hover:underline hover:decoration-1 hover:underline-offset-[3px]'
             }

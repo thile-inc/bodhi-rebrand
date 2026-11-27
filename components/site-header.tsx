@@ -28,7 +28,7 @@ const taglineClass = 'font-sans text-[11px] uppercase leading-none tracking-wide
 export function SiteHeader() {
   return (
     <header id="home" className="relative px-4 pt-3 md:px-5">
-      <a href="#home" className="block w-fit md:w-auto" aria-label="Bodhi Lab — We are here and now. Home">
+      <a href="/#home" className="block w-fit md:w-auto" aria-label="Bodhi Lab — We are here and now. Home">
         {/* Mobile: compact stacked wordmark */}
         <div className="flex flex-col gap-2 md:hidden">
           <div className="flex items-end gap-6 font-display text-[16vw] leading-[0.8]">

@@ -6,13 +6,13 @@ import { Enso } from '@/components/site-header'
 
 const columns = [
   [
-    { label: '© Bodhi Lab', href: '#home' },
-    { label: 'Buddhism x AI', href: '#buddhism-ai' },
-    { label: 'Community', href: '#community' },
+      { label: '© Bodhi Lab', href: '/' },
+      { label: 'Buddhism x AI', href: '/#buddhism-ai' },
+      { label: 'Community', href: '/community' },
   ],
   [
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+      { label: 'About', href: '/#about' },
+      { label: 'Contact', href: '/#contact' },
   ],
   [
     { label: 'Instagram', href: 'https://instagram.com' },

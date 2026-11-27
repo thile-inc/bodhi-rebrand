@@ -5,9 +5,10 @@ import { journal, navItems, offerings } from '@/lib/site'
 
 const index = [
   ...navItems.map((n) => ({ label: n.label, kind: 'Page', href: `#${n.id}` })),
-  ...offerings.map((o) => ({ label: o.title, kind: `Buddhism x AI — ${o.tag}`, href: '#buddhism-ai' })),
-  ...journal.map((j) => ({ label: j.title, kind: `Community — ${j.tag}`, href: '#community' })),
-  { label: 'Contact us', kind: 'About', href: '#contact' },
+  ...offerings.map((o) => ({ label: o.title, kind: `Buddhism x AI — ${o.tag}`, href: '/#buddhism-ai' })),
+  ...journal.map((j) => ({ label: j.title, kind: `Community — ${j.tag}`, href: '/#community' })),
+  { label: 'Community directory', kind: 'Community', href: '/community' },
+  { label: 'Contact us', kind: 'About', href: '/#contact' },
 ]
 
 export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
