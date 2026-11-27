@@ -23,20 +23,32 @@ export function Offerings() {
 
       <div className="flex flex-col gap-14 px-4 pb-28 pt-16 md:px-5 lg:flex-row lg:flex-wrap lg:gap-0 lg:pt-28">
         {offerings.map((item, i) => (
-          <article key={item.title} className={`flex flex-col gap-4 ${layout[i]}`}>
-            <div className={`relative w-full overflow-hidden bg-muted ${ratios[i]}`}>
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                sizes="(min-width: 1024px) 25vw, 100vw"
-                className="object-cover grayscale transition-transform duration-700 hover:scale-[1.03]"
-              />
-            </div>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-sm">{item.title}</h3>
-              <span className="font-mono text-xs font-light tracking-widest">{item.tag}</span>
-            </div>
+          <article key={item.title} className={`${layout[i]}`}>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col gap-4 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4"
+            >
+              <div className={`relative w-full overflow-hidden bg-muted ${ratios[i]}`}>
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, 100vw"
+                  className="object-cover grayscale transition-[transform,filter] duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+                />
+              </div>
+              <div className="flex items-baseline justify-between gap-4 font-mono text-xs font-light tracking-widest">
+                <span>{item.tag}</span>
+                <time>{item.date}</time>
+              </div>
+              <h3 className="text-pretty text-sm leading-relaxed group-hover:underline group-hover:underline-offset-4">
+                {item.title}
+                <span className="sr-only"> (opens on Substack in a new tab)</span>
+              </h3>
+              <p className="text-pretty font-mono text-xs leading-relaxed text-muted-foreground">{item.subtitle}</p>
+            </a>
           </article>
         ))}
       </div>
