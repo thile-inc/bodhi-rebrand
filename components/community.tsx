@@ -23,6 +23,7 @@ export function Community() {
                     alt={post.alt}
                     fill
                     sizes="(min-width: 768px) 25vw, 100vw"
+                    style={'position' in post ? { objectPosition: post.position } : undefined}
                     className="object-cover grayscale transition duration-500 group-hover:grayscale-0"
                   />
                 </div>

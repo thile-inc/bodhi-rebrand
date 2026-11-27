@@ -52,6 +52,7 @@ export const journal = [
     title: 'Jogyesa Temple: Gabi, the robot monk who took the precepts',
     image: '/images/discovery/06-jogyesa-temple-gabi-robot-monk.webp',
     alt: 'Gabi, the humanoid robot monk at Jogyesa Temple in Seoul',
+    position: '92% 30%',
   },
   {
     tag: 'Kyoto',
