@@ -22,7 +22,7 @@ export function WhoAmI() {
   const [typed, setTyped] = useState('')
   const [hovering, setHovering] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
-  const [input, setInput] = useState(QUESTION)
+  const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [asked, setAsked] = useState(0)
@@ -50,6 +50,7 @@ export function WhoAmI() {
 
   function open() {
     dialogRef.current?.showModal()
+    if (messages.length === 0 && !pending) ask(QUESTION)
   }
 
   async function ask(question: string) {
