@@ -40,21 +40,30 @@ export const offerings = [
 
 export const journal = [
   {
-    tag: 'Sangha',
+    tag: 'Kyoto',
     date: '11.18.26',
-    title: 'Sitting together: a weekly circle for technologists who meditate',
-    position: '8% 10%',
+    title: 'Kodaiji Temple: Mindar, the android Kannon who teaches the Heart Sutra',
+    image: '/images/discovery/05-kodaiji-temple-android-kannon-mindar.webp',
+    alt: 'Mindar, the android Kannon at Kodaiji Temple in Kyoto',
   },
   {
-    tag: 'Dialogues',
+    tag: 'Seoul',
     date: '11.04.26',
-    title: 'Can a machine be compassionate? Notes from our monks & engineers salon',
-    position: '88% 52%',
+    title: 'Jogyesa Temple: Gabi, the robot monk who took the precepts',
+    image: '/images/discovery/06-jogyesa-temple-gabi-robot-monk.webp',
+    alt: 'Gabi, the humanoid robot monk at Jogyesa Temple in Seoul',
   },
   {
-    tag: 'Retreat',
+    tag: 'Kyoto',
     date: '10.27.26',
-    title: 'Three silent days offline, and what we learned about attention',
-    position: '50% 2%',
+    title: 'Buddharoid: an AI robot monk at Shoren-in Temple',
+    image: '/images/discovery/08-buddharoid-shoren-in-temple-demonstration.webp',
+    alt: 'Buddharoid robot monk demonstrated at Shoren-in Temple',
   },
+]
+
+export const collageCrops = [
+  { label: 'Buddha head with eye and hand fragments', position: '8% 10%' },
+  { label: 'Reclining Buddha head resting on hand', position: '88% 52%' },
+  { label: 'Buddha eyes with mudra hand and foot', position: '50% 2%' },
 ]
