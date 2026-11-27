@@ -4,11 +4,21 @@ import { CategoryIndex, CategorySection } from '@/components/community-directory
 import { SideNav } from '@/components/side-nav'
 import { SiteFooter } from '@/components/site-footer'
 import { categories } from '@/lib/community'
+import { aiInitiatives } from '@/lib/ai-initiatives'
+import { AiInitiativesSection } from '@/components/ai-initiatives'
+
+const AI_ID = 'ai-initiatives'
+const AI_NUMBER = String(categories.length + 1).padStart(2, '0')
+
+const indexEntries = [
+  ...categories.map((c) => ({ id: c.id, number: c.number, name: c.name, count: c.organisations.length })),
+  { id: AI_ID, number: AI_NUMBER, name: 'AI Initiatives', count: aiInitiatives.length },
+]
 
 export const metadata: Metadata = {
   title: 'Community - Bodhi Lab',
   description:
-    'The Buddhist ecosystem network around Bodhi Lab: creators, institutions and funders, media, teaching lineages, canon engineers and directories.',
+    'The Buddhist ecosystem network around Bodhi Lab: creators, institutions and funders, media, teaching lineages, canon engineers, directories and Buddhist AI initiatives.',
 }
 
 export default function CommunityPage() {
@@ -40,7 +50,7 @@ export default function CommunityPage() {
 
           <div className="flex flex-col gap-4">
             <h2 className="text-sm uppercase tracking-wide">Index</h2>
-            <CategoryIndex categories={categories} />
+            <CategoryIndex entries={indexEntries} />
           </div>
 
           <div>
@@ -48,6 +58,7 @@ export default function CommunityPage() {
             {categories.map((category) => (
               <CategorySection key={category.id} category={category} />
             ))}
+            <AiInitiativesSection id={AI_ID} number={AI_NUMBER} />
           </div>
 
           <section aria-labelledby="community-contact" className="flex flex-col gap-6 border-t pt-6">

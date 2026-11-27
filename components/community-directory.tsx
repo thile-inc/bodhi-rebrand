@@ -64,11 +64,13 @@ export function CategorySection({ category }: { category: Category }) {
   )
 }
 
-export function CategoryIndex({ categories }: { categories: Category[] }) {
+export type IndexEntry = { id: string; number: string; name: string; count: number }
+
+export function CategoryIndex({ entries }: { entries: IndexEntry[] }) {
   return (
     <nav aria-label="Categories">
       <ol className="border-b">
-        {categories.map((c) => (
+        {entries.map((c) => (
           <li key={c.id} className="border-t">
             <a
               href={`#${c.id}`}
@@ -79,7 +81,7 @@ export function CategoryIndex({ categories }: { categories: Category[] }) {
                 {c.name}
               </span>
               <span className="font-mono text-xs font-light normal-case">
-                {`${c.organisations.length} ${c.organisations.length === 1 ? 'organisation' : 'organisations'}`}
+                {`${c.count} ${c.count === 1 ? 'organisation' : 'organisations'}`}
               </span>
             </a>
           </li>
