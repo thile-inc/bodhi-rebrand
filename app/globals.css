@@ -87,8 +87,19 @@
   animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: blink 1s steps(1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rise {
+  .rise,
+  .caret {
     animation: none;
   }
   html {
