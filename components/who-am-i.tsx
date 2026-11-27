@@ -59,6 +59,7 @@ export function WhoAmI() {
     setError('')
     setInput('')
     setMessages((prev) => [...prev, { role: 'user', text }])
+    setAsked((prev) => prev + 1)
     setPending(true)
     try {
       const res = await fetch('/api/chat', {
@@ -74,10 +75,12 @@ export function WhoAmI() {
       }
       if (!res.ok) throw new Error(data?.error)
       setMessages((prev) => [...prev, { role: 'teacher', text: cleanMarkdown(data.reply) }])
-      const used = MAX_QUESTIONS - (data.remaining ?? 0)
+      const serverUsed = MAX_QUESTIONS - (typeof data.remaining === 'number' ? data.remaining : MAX_QUESTIONS)
+      const used = Math.max(asked + 1, serverUsed)
       setAsked(used)
       if (used >= MAX_QUESTIONS) setStage('email')
     } catch (err) {
+      setAsked((prev) => Math.max(prev - 1, 0))
       setError(err instanceof Error && err.message ? err.message : 'Something went quiet. Try again.')
     } finally {
       setPending(false)

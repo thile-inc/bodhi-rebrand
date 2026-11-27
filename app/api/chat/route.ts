@@ -51,7 +51,7 @@ export async function POST(request: Request) {
 
     cookieStore.set(COUNT_COOKIE, String(nextCount), {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: 'none',
       secure: true,
       path: '/',
       maxAge: 60 * 60 * 24 * 30,
