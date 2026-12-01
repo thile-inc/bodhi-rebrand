@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { WhoAmI } from '@/components/who-am-i'
 
 export function Hero() {
   return (
@@ -14,12 +15,7 @@ export function Hero() {
               className="object-contain mix-blend-multiply"
             />
           </div>
-          <a
-            href="#buddhism-ai"
-            className="flex w-fit items-center gap-6 border-b pb-1.5 font-mono text-xs font-light tracking-wide"
-          >
-            Explore Buddhism x AI <span aria-hidden="true">&gt;</span>
-          </a>
+          <WhoAmI />
         </div>
 
         <figure

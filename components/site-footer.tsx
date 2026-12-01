@@ -2,16 +2,17 @@
 
 import { useActionState } from 'react'
 import { subscribe, type ContactState } from '@/app/actions'
+import { Enso } from '@/components/site-header'
 
 const columns = [
   [
-    { label: '© Bodhi Lab', href: '#home' },
-    { label: 'Buddhism x AI', href: '#buddhism-ai' },
-    { label: 'Community', href: '#community' },
+      { label: '© Bodhi Lab', href: '/' },
+      { label: 'Buddhism x AI', href: '/#buddhism-ai' },
+      { label: 'Community', href: '/community' },
   ],
   [
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+      { label: 'About', href: '/#about' },
+      { label: 'Contact', href: '/#contact' },
   ],
   [
     { label: 'Instagram', href: 'https://instagram.com' },
@@ -64,13 +65,15 @@ export function SiteFooter() {
         </div>
 
         <p aria-hidden="true" className="self-end font-display text-[16vw] leading-[0.82] lg:text-[7vw]">
-          <span className="block">BOD</span>
+          <span className="block">
+            B<Enso />D
+          </span>
           <span className="flex justify-between">
             <span>H</span>
             <span>I</span>
           </span>
           <span className="block">
-            L<span className="inline-block origin-bottom -skew-x-[18deg]">A</span>B
+            LAB
           </span>
         </p>
       </div>

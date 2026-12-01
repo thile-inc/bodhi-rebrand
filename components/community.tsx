@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import Link from 'next/link'
 import { journal } from '@/lib/site'
 
 export function Community() {
@@ -14,12 +16,21 @@ export function Community() {
           </h2>
           <div className="grid gap-12 md:grid-cols-3 md:gap-[2.1vw]">
             {journal.map((post) => (
-              <article key={post.title} className="flex flex-col gap-6">
-                <div
-                  role="img"
-                  aria-label="Detail from a collage of Buddha sculptures"
-                  className="aspect-[280/322] w-full bg-[url('/images/collage.jpg')] bg-[length:240%] bg-no-repeat grayscale"
-                  style={{ backgroundPosition: post.position }}
+              <article key={post.title} className="group relative flex flex-col gap-6">
+                <div className="relative aspect-[280/322] w-full overflow-hidden">
+                  <Image
+                    src={post.image || '/placeholder.svg'}
+                    alt={post.alt}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 100vw"
+                    style={'position' in post ? { objectPosition: post.position } : undefined}
+                    className="object-cover grayscale transition duration-500 group-hover:grayscale-0"
+                  />
+                </div>
+                <Link
+                  href="/community#ai-initiatives"
+                  className="absolute inset-0"
+                  aria-label={`Read about ${post.title}`}
                 />
                 <div className="flex flex-col gap-6">
                   <div className="flex items-baseline justify-between text-sm">
